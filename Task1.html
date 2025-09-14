@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive Navigation Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+  <header class="nav" id="siteNav" role="banner">
+    <div class="nav-inner">
+      <a href="#home" class="brand" aria-label="Go to homepage">
+        <span class="brand-logo" aria-hidden="true"></span>
+        <span>Infinity Journeys</span>
+      </a>
+
+      <button class="hamburger" id="menuToggle" aria-expanded="false" aria-controls="primaryMenu" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="menu" id="primaryMenu" role="navigation" aria-label="Primary">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#features">Destination</a>
+        <a class="nav-link" href="#about">Package</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+ 
+  <main>
+    <section id="home" class="hero">
+      <div class="wrap">
+        <h1>Explore The World With Us</h1>
+        <p>Book your dream vacation today. Beaches, mountains, and cities are waiting for you!</p>
+      </div>
+    </section>
+
+    <section id="features" class="alt">
+      <div class="wrap">
+        <h2>Popular Destinations</h2>
+        <div class="cards">
+      <div class="card">
+        <img src="premium_photo-1718035557075-5111d9d906d2.jpg" alt="Paris" width="500px">
+        <h3>Paris</h3>
+        <p>Paris, also called the “City of Light”, is famous for its fashion, culture, history, and fine dining. Every year, millions of travelers visit Paris to experience its iconic landmarks, museums, charming streets, and riverside beauty.</p>
+      </div>
+      <div class="card">
+        <img src="BALI.jpg" alt="Bali" width="500px">
+        <h3>Bali</h3>
+        <p>Bali, known as the “Island of the Gods”, is Indonesia’s most famous tourist destination. It’s a paradise filled with lush rice terraces, pristine beaches, volcanic mountains, temples, and vibrant culture. Whether you’re seeking adventure, relaxation, or spiritual experiences.</p>
+      </div>
+      <div class="card">
+        <img src="Lucerne-Famous-Chapel.jpg" alt="Switzerland" width="500px">
+        <h3>Switzerland</h3>
+        <p>Switzerland is known as the “Heaven on Earth” for its snow-capped mountains, crystal-clear lakes, green valleys, and charming villages. It’s also famous for Swiss chocolate, cheese, luxury watches, and scenic train journeys. Perfect for romance, adventure, and relaxation.</p>
+      </div>
+    </div>
+     <section id="packages">
+    <h2>Travel Packages</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="tropical-sunset-beach-and-sky-background-as-exotic-summer-landscape-with-beach-swing-or-hammock-and-white-sand-and-calm-sea-beach-banner-paradise-island-beach-vacation-or-summer-holiday-destination-pho.jpg" alt="Beach Package">
+        <h3>Beach Escape</h3>
+        <p>5 nights in a luxury resort with beach activities included.</p>
+        <span class="price">₹75,000 – ₹95,000</span>
+      </div>
+      <div class="card">
+        <img src="adventure-trips-in-india_1440486703_aNbqdJ.avif" alt="Adventure Package">
+        <h3>Adventure Tour</h3>
+        <p>7 days of hiking, rafting, and exploring natural wonders.</p>
+        <span class="price">₹65,000 – ₹90,000</span>
+      </div>
+      <div class="card">
+        <img src="explore.jpg" alt="City Package">
+        <h3>City Explorer</h3>
+        <p>4 nights in a top city with guided tours and nightlife experiences.</p>
+        <span class="price">₹70,000 – ₹1,10,000</span>
+      </div>
+    <section id="contact">
+    <h2>Book Your Trip</h2>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <select required>
+        <option value="">Select Package</option>
+        <option>Beach Escape</option>
+        <option>Adventure Tour</option>
+        <option>City Explorer</option>
+      </select>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+    </div>
+  </section>
+    </div>
+  </section>
+  <footer>
+    Built with Infinity Journeys...
+    <footer>
+    <p>© 2025 Infinity Journeys . All Rights Reserved.</p>
+  </footer>
+  </footer>
+
+  <script>
+   
+    const header = document.getElementById('siteNav');
+    const onScroll = () => {
+      if (window.scrollY > 12) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+    };
+    document.addEventListener('scroll', onScroll, { passive: true });
+    onScroll(); // initialize
+
+    // Mobile menu toggle
+    const menu = document.getElementById('primaryMenu');
+    const toggle = document.getElementById('menuToggle');
+    toggle.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if (target) {
+          e.preventDefault();
+          const top = target.getBoundingClientRect().top + window.pageYOffset - header.offsetHeight + 6;
+          window.scrollTo({ top, behavior: 'smooth' });
+          // Close menu on mobile after navigation
+          menu.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Highlight active menu item based on section in view
+    const links = Array.from(document.querySelectorAll('.nav-link'));
+    const map = new Map(links.map(l => [l.getAttribute('href').slice(1), l]));
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const id = entry.target.id;
+        const link = map.get(id);
+        if (!link) return;
+        if (entry.isIntersecting) {
+          links.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0.01 });
+
+    document.querySelectorAll('main > section').forEach(sec => io.observe(sec));
+  </script>
+</body>
+</html>
