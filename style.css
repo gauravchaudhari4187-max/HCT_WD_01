@@ -1,0 +1,129 @@
+:root {
+  --bg: #0f172a;          
+  --bg-scrolled: #ffffff;
+  --link: #e2e8f0;        
+  --link-hover: #60a5fa;  
+  --link-active: #2563eb; 
+  --text-dark: #0f172a;  
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+  --transition: 220ms ease;
+}
+
+* { box-sizing: border-box; }
+body { 
+  margin: 0; 
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji"; 
+  color: #111827; 
+  line-height: 1.6; 
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+header.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: var(--bg);
+  color: var(--link);
+  transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+  will-change: background, box-shadow, transform;
+}
+
+header.nav.scrolled {
+  background: var(--bg-scrolled);
+  color: var(--text-dark);
+  box-shadow: var(--shadow);
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  transition: padding var(--transition);
+}
+header.nav.scrolled .nav-inner { padding: 10px 20px; }
+
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.3px; }
+.brand-logo {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: linear-gradient(135deg, #60a5fa, #22d3ee);
+  box-shadow: 0 6px 18px rgba(34, 211, 238, 0.35);
+}
+
+nav.menu { display: flex; align-items: center; gap: 4px; }
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 12px;
+  transition: color var(--transition), background var(--transition), transform var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--link-hover);
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+header.nav.scrolled .nav-link:hover {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute; left: 14px; right: 14px; bottom: 6px;
+  height: 2px; border-radius: 999px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+  opacity: 0.9;
+}
+.nav-link:hover::after { transform: scaleX(1); }
+
+.nav-link.active {
+  color: var(--link-active);
+  background: rgba(96, 165, 250, 0.12);
+}
+header.nav.scrolled .nav-link.active {
+  background: rgba(37, 99, 235, 0.12);
+}
+
+.hamburger { display: none; background: none; border: 0; padding: 8px; border-radius: 10px; cursor: pointer; }
+.hamburger:focus { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.hamburger svg { width: 24px; height: 24px; }
+
+@media (max-width: 780px) {
+  nav.menu { display: none; }
+  nav.menu.open { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 10px 20px 16px; }
+  .hamburger { display: inline-flex; }
+  header.nav.scrolled nav.menu.open { background: rgba(15, 23, 42, 0.04); border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; }
+}
+
+main { padding-top: 80px; }
+section { min-height: 100vh; display: grid; align-items: center; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+
+.hero { 
+  background: radial-gradient(1200px 600px at 10% -10%, rgba(96, 165, 250, 0.25), transparent 60%), 
+              radial-gradient(800px 400px at 90% -20%, rgba(34, 211, 238, 0.2), transparent 60%); 
+  color: #0b1220; 
+}
+.hero h1 { font-size: clamp(2rem, 3.5vw + 1rem, 4rem); margin: 0 0 10px; }
+.hero p { font-size: clamp(1rem, 1vw + 0.6rem, 1.25rem); opacity: 0.9; }
+
+.alt { background: #f8fafc; }
+
+.card-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 20px;
+}
+.card {
+  border-radius: 16px; padding: 18px; background: #fff; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(15, 23, 42, 0.11); }
+
+footer { padding: 40px 20px; text-align: center; color: #6b7280; }
